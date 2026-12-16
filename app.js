@@ -1,9 +1,9 @@
 const express = require('express')
-const productsRouter = require('./routes/games')
+const gamesRouter = require('./routes/tasks')
 
 const app = express()
 
-app.use(express.json)
+app.use(express.json())
 
 app.use((req, res, next) => {
   const startedAt = new Date().toISOString()
@@ -16,7 +16,7 @@ app.use((req, res, next) => {
 })
 
 app.get('/', (req, res) => {
-  res.json({ message: 'API для учёта игр работает!' })
+  res.json({ message: 'server is healthy' })
 })
 
 app.use('/api/games', gamesRouter)
